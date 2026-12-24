@@ -1,0 +1,282 @@
+================================================================================
+Bare macro lines around an interface
+================================================================================
+
+NS_ASSUME_NONNULL_BEGIN
+@interface A : NSObject
+@end
+NS_ASSUME_NONNULL_END
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (macro_invocation
+    name: (macro_name))
+  (class_interface
+    (identifier)
+    superclass: (identifier))
+  (macro_invocation
+    name: (macro_name)))
+
+================================================================================
+Module macros, with and without a semicolon
+================================================================================
+
+@implementation A
+RCT_EXPORT_MODULE();
+RCT_EXPORT_MODULE(Name)
+RCT_EXPORT_VIEW_PROPERTY(blurRadius, CGFloat)
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_implementation
+    (identifier)
+    (implementation_definition
+      (macro_invocation
+        name: (macro_name)
+        arguments: (macro_arguments)))
+    (implementation_definition
+      (macro_invocation
+        name: (macro_name)
+        arguments: (macro_arguments
+          (identifier))))
+    (implementation_definition
+      (macro_invocation
+        name: (macro_name)
+        arguments: (macro_arguments
+          (identifier)
+          (identifier))))))
+
+================================================================================
+Exported method with a body, followed by a normal method
+================================================================================
+
+@implementation A
+RCT_EXPORT_METHOD(get:(NSString *)key
+                  resolver:(RCTPromiseResolveBlock) __unused resolve)
+{
+  resolve(nil);
+}
+- (void)stop {}
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_implementation
+    (identifier)
+    (implementation_definition
+      (macro_invocation
+        name: (macro_name)
+        arguments: (macro_arguments
+          (identifier)
+          (method_parameter
+            (method_type
+              (type_name
+                (type_identifier)
+                (abstract_pointer_declarator)))
+            (identifier))
+          (identifier)
+          (method_parameter
+            (method_type
+              (type_name
+                (type_identifier)))
+            (type_qualifier)
+            (identifier)))
+        body: (compound_statement
+          (expression_statement
+            (call_expression
+              function: (identifier)
+              arguments: (argument_list
+                (identifier)))))))
+    (implementation_definition
+      (method_definition
+        (method_type
+          (type_name
+            (primitive_type)))
+        (identifier)
+        (compound_statement)))))
+
+================================================================================
+Exported method with a return type first
+================================================================================
+
+@implementation A
+RCT_EXPORT_SYNCHRONOUS_TYPED_METHOD(NSNumber *, getBool : (BOOL)arg) {}
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_implementation
+    (identifier)
+    (implementation_definition
+      (macro_invocation
+        name: (macro_name)
+        arguments: (macro_arguments
+          (type_descriptor
+            type: (type_identifier)
+            declarator: (abstract_pointer_declarator))
+          (identifier)
+          (method_parameter
+            (method_type
+              (type_name
+                (typedefed_specifier)))
+            (identifier)))
+        body: (compound_statement)))))
+
+================================================================================
+Method marked as not implemented
+================================================================================
+
+@implementation A
+RCT_NOT_IMPLEMENTED(-(instancetype)init)
+RCT_NOT_IMPLEMENTED(- (instancetype)initWithCoder:(NSCoder *)coder)
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_implementation
+    (identifier)
+    (implementation_definition
+      (macro_invocation
+        name: (macro_name)
+        arguments: (macro_arguments
+          (method_type
+            (type_name
+              (type_identifier)))
+          (identifier))))
+    (implementation_definition
+      (macro_invocation
+        name: (macro_name)
+        arguments: (macro_arguments
+          (method_type
+            (type_name
+              (type_identifier)))
+          (identifier)
+          (method_parameter
+            (method_type
+              (type_name
+                (type_identifier)
+                (abstract_pointer_declarator)))
+            (identifier)))))))
+
+================================================================================
+Uppercase names that are not macro lines
+================================================================================
+
+@implementation A
+MY_TYPE value = 1;
+- (void)run {
+  MY_CALL(value);
+}
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_implementation
+    (identifier)
+    (implementation_definition
+      (declaration
+        type: (type_identifier)
+        declarator: (init_declarator
+          declarator: (identifier)
+          value: (number_literal))))
+    (implementation_definition
+      (method_definition
+        (method_type
+          (type_name
+            (primitive_type)))
+        (identifier)
+        (compound_statement
+          (expression_statement
+            (call_expression
+              function: (identifier)
+              arguments: (argument_list
+                (identifier)))))))))
+
+================================================================================
+Header and version checks in conditions
+================================================================================
+
+#if __has_include(<React/RCTAssert.h>) && MY_OS_AVAILABLE(16_0)
+int a;
+#elif __has_include("a.h")
+int b;
+#endif
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (preproc_if
+    condition: (binary_expression
+      left: (call_expression
+        function: (identifier)
+        arguments: (argument_list
+          (system_lib_string)))
+      right: (call_expression
+        function: (identifier)
+        arguments: (argument_list
+          (number_literal))))
+    (declaration
+      type: (primitive_type)
+      declarator: (identifier))
+    alternative: (preproc_elif
+      condition: (call_expression
+        function: (identifier)
+        arguments: (argument_list
+          (string_literal
+            (string_content))))
+      (declaration
+        type: (primitive_type)
+        declarator: (identifier)))))
+
+================================================================================
+Braced values passed in a message
+================================================================================
+
+void f() {
+  [view size:{width, height} origin:{}];
+}
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (function_definition
+    type: (primitive_type)
+    declarator: (function_declarator
+      declarator: (identifier)
+      parameters: (parameter_list))
+    body: (compound_statement
+      (expression_statement
+        (message_expression
+          receiver: (identifier)
+          method: (identifier)
+          (initializer_list
+            (identifier)
+            (identifier))
+          method: (identifier)
+          (initializer_list))))))
+
+================================================================================
+New with a const type
+================================================================================
+
+auto value = new const Map{};
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    type: (placeholder_type_specifier
+      (auto))
+    declarator: (init_declarator
+      declarator: (identifier)
+      value: (new_expression
+        (type_qualifier)
+        type: (type_identifier)
+        arguments: (initializer_list)))))

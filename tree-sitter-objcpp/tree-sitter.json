@@ -1,0 +1,17 @@
+{
+  "grammars": [
+    {
+      "name": "objcpp",
+      "camelCase": "ObjCpp",
+      "scope": "source.objcpp",
+      "path": ".",
+      "file-types": ["mm"],
+      "injection-regex": "^objcpp$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Objective-C++ grammar for tree-sitter, extended for React Native macros"
+  }
+}

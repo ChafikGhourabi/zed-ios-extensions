@@ -1,0 +1,246 @@
+================================================================================
+Empty interface
+================================================================================
+
+@interface Foo
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_interface
+    (identifier)
+    ))
+
+================================================================================
+Interface with superclass
+================================================================================
+
+@interface Foo : NSObject
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_interface
+    (identifier)
+    superclass: (identifier)
+    ))
+
+================================================================================
+Interface with category
+================================================================================
+
+@interface Foo (MyCategory)
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_interface
+    (identifier)
+    category: (identifier)
+    ))
+
+================================================================================
+Interface extension (empty category)
+================================================================================
+
+@interface Foo ()
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_interface
+    (identifier)
+    ))
+
+================================================================================
+Interface with superclass and protocol conformance
+================================================================================
+
+@interface Foo : NSObject <NSCoding, NSCopying>
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_interface
+    (identifier)
+    superclass: (identifier)
+    (parameterized_arguments
+      (type_name
+        (type_identifier))
+      (type_name
+        (type_identifier)))
+    ))
+
+================================================================================
+Forward class declaration
+================================================================================
+
+@class Foo;
+@class Bar, Baz;
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_forward_declaration
+    (identifier))
+  (class_forward_declaration
+    (identifier)
+    (identifier)))
+
+================================================================================
+Implementation
+================================================================================
+
+@implementation Foo
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_implementation
+    (identifier)))
+
+================================================================================
+Implementation with superclass
+================================================================================
+
+@implementation Foo : NSObject
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_implementation
+    (identifier)
+    superclass: (identifier)))
+
+================================================================================
+Implementation with category
+================================================================================
+
+@implementation Foo (MyCategory)
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_implementation
+    (identifier)
+    category: (identifier)))
+
+================================================================================
+Instance variables with visibility
+================================================================================
+
+@interface Foo : NSObject {
+  @public
+  int x;
+  @private
+  int y;
+  @protected
+  int z;
+}
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_interface
+    (identifier)
+    superclass: (identifier)
+    (instance_variables
+      (instance_variable
+        (visibility_specification))
+      (instance_variable
+        (struct_declaration
+          (primitive_type)
+          (struct_declarator
+            (identifier))))
+      (instance_variable
+        (visibility_specification))
+      (instance_variable
+        (struct_declaration
+          (primitive_type)
+          (struct_declarator
+            (identifier))))
+      (instance_variable
+        (visibility_specification))
+      (instance_variable
+        (struct_declaration
+          (primitive_type)
+          (struct_declarator
+            (identifier)))))
+    ))
+
+================================================================================
+Namespace inside @implementation
+================================================================================
+
+@implementation Foo
+namespace { int helper() { return 0; } }
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_implementation
+    (identifier)
+    (implementation_definition
+      (namespace_definition
+        body: (declaration_list
+          (function_definition
+            type: (primitive_type)
+            declarator: (function_declarator
+              declarator: (identifier)
+              parameters: (parameter_list))
+            body: (compound_statement
+              (return_statement
+                (number_literal)))))))))
+
+================================================================================
+@class forward declaration inside @implementation
+================================================================================
+
+@implementation Foo
+@class Bar;
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_implementation
+    (identifier)
+    (implementation_definition
+      (class_forward_declaration
+        (identifier)))))
+
+================================================================================
+Nested @interface inside @implementation
+================================================================================
+
+@implementation Foo
+@interface Foo (Internal)
+- (void)helper;
+@end
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_implementation
+    (identifier)
+    (implementation_definition
+      (class_interface
+        (identifier)
+        category: (identifier)
+        (interface_declaration
+          (method_declaration
+            (method_type
+              (type_name
+                (primitive_type)))
+            (identifier)))))))
