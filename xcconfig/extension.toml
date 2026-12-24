@@ -1,0 +1,12 @@
+id = "xcconfig"
+name = "XCConfig"
+description = "Syntax highlighting and outline for Xcode .xcconfig files"
+version = "0.1.0"
+schema_version = 1
+authors = ["Chafik GHOURABI"]
+
+# Written by scripts/link-grammar.mjs. Replace with the public URL before publishing.
+[grammars.xcconfig]
+repository = "file:///Users/chafikghourabi/Desktop/Personal/Projects/zed-ios-extensions"
+rev = "f5d6b5972b24bbfe856eb9a1fb07c67983e6722c"
+path = "tree-sitter-xcconfig"

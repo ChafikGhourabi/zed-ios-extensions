@@ -1,0 +1,14 @@
+PODS:
+  - Alamofire (5.8.0)
+  - Firebase/Core (10.1.0):
+    - Firebase/CoreOnly
+  - "GoogleUtilities/Logger (7.0)"
+
+EXTERNAL SOURCES:
+  Runner:
+    :path: Flutter/ephemeral
+
+SPEC CHECKSUMS:
+  Alamofire: 5dae6ee11d320fac7c05f0d08bd08fc32b5514d9
+
+COCOAPODS: 1.12.1

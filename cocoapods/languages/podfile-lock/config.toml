@@ -1,0 +1,5 @@
+name = "Podfile.lock"
+grammar = "yaml"
+path_suffixes = ["Podfile.lock", "Manifest.lock"]
+line_comments = ["# "]
+tab_size = 2

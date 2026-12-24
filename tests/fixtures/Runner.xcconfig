@@ -1,0 +1,8 @@
+// Shared settings
+#include? "Pods/Pods-Runner.debug.xcconfig"
+PRODUCT_NAME = $(TARGET_NAME:rfc1034identifier)
+MARKETING_VERSION = 1.2.3
+ENABLE_BITCODE = NO
+ARCHS[sdk=iphoneos*] = arm64;
+OTHER_LDFLAGS = -ObjC \
+  -lz

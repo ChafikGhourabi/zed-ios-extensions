@@ -1,0 +1,9 @@
+{
+  "name": "zed-ios-extensions",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "postinstall": "npm install --prefix tree-sitter-xcconfig",
+    "test": "npm test --prefix tree-sitter-xcconfig && node tests/check.mjs"
+  }
+}
