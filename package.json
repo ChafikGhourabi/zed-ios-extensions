@@ -3,7 +3,7 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "postinstall": "npm install --prefix tree-sitter-xcconfig",
-    "test": "npm test --prefix tree-sitter-xcconfig && node tests/check.mjs"
+    "postinstall": "npm install --prefix tree-sitter-xcconfig && npm install --prefix tree-sitter-objcpp",
+    "test": "npm test --prefix tree-sitter-xcconfig && npm test --prefix tree-sitter-objcpp && node tests/check.mjs"
   }
 }

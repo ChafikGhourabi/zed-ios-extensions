@@ -1,0 +1,6 @@
+("(" @open ")" @close)
+("[" @open "]" @close)
+("{" @open "}" @close)
+("@interface" @open "@end" @close)
+("@implementation" @open "@end" @close)
+("@protocol" @open "@end" @close)

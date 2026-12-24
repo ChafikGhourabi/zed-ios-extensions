@@ -35,6 +35,53 @@ const languages = [
     },
   },
   {
+    dir: 'objective-cpp/languages/objective-cpp',
+    files: {
+      'LocationModule.mm': {
+        highlights: [
+          ['// Shares the location', 'comment'],
+          ['#import', 'preproc'],
+          ['<React/RCTBridgeModule.h>', 'string'],
+          ['#if', 'preproc'],
+          ['__has_include', 'function'],
+          ['NS_ASSUME_NONNULL_BEGIN', 'preproc'],
+          ['@interface', 'keyword'],
+          ['@implementation', 'keyword'],
+          ['@end', 'keyword'],
+          ['@property', 'keyword'],
+          ['nonatomic', 'attribute'],
+          ['LocationModule', 'type'],
+          ['CLLocationManager', 'type'],
+          ['RCT_EXPORT_MODULE', 'preproc'],
+          ['RCT_EXPORT_METHOD', 'preproc'],
+          ['getLocation', 'function'],
+          ['resolver', 'function'],
+          ['RCTPromiseResolveBlock', 'type'],
+          ['resolve', 'variable.parameter'],
+          ['instancetype', 'type'],
+          ['startWithAccuracy', 'function'],
+          ['accuracy', 'variable.parameter'],
+          ['requestAuthorization', 'function'],
+          ['@selector', 'keyword'],
+          ['@available', 'keyword'],
+          ['@"location"', 'string'],
+          ['self', 'variable.special'],
+          ['super', 'variable.special'],
+          ['YES', 'boolean'],
+          ['nil', 'constant.builtin'],
+          ['std', 'type'],
+          ['make_shared', 'function'],
+          ['kDistance', 'constant'],
+          ['10.5', 'number'],
+          ['return', 'keyword'],
+          ['auto', 'keyword'],
+          ['\\n', 'string.escape'],
+        ],
+        outline: ['mark - Setup', 'Accuracy', 'LocationModule', 'manager', 'LocationModule', 'RCT_EXPORT_MODULE', 'getLocation', 'init', 'startWithAccuracy', 'timeout', 'distanceBetween'],
+      },
+    },
+  },
+  {
     dir: 'cocoapods/languages/cocoapods',
     files: {
       Podfile: {
@@ -104,8 +151,8 @@ const run = (command, args) => execFileSync(command, args, { encoding: 'utf8', s
 function grammarFolder(manifest, name) {
   const section = manifest.split(`[grammars.${name}]`)[1]?.split('\n[')[0] ?? '';
   const value = (key) => section.match(new RegExp(`^${key} = "(.*)"`, 'm'))?.[1];
-  if (value('path') === 'tree-sitter-xcconfig') return join(root, 'tree-sitter-xcconfig');
-  const [repository, rev] = [value('repository'), value('rev')];
+  const [repository, rev, path] = [value('repository'), value('rev'), value('path')];
+  if (path?.startsWith('tree-sitter-')) return join(root, path);
   if (!repository || !rev) throw new Error(`grammar "${name}" needs a repository and a rev`);
   const folder = join(root, '.cache', `${name}-${rev}`);
   if (!existsSync(join(folder, 'src/parser.c'))) {
