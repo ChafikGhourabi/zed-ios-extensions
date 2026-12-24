@@ -1,0 +1,135 @@
+==================
+Boolean and number values
+==================
+ENABLE_BITCODE = NO
+CURRENT_PROJECT_VERSION = 42
+MARKETING_VERSION = 1.2.3
+---
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value (boolean)))
+  (assignment
+    name: (identifier)
+    value: (value (number)))
+  (assignment
+    name: (identifier)
+    value: (value (number))))
+
+==================
+Words that only start like a boolean or number
+==================
+A = NONE
+B = 13.0-beta
+---
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value (text)))
+  (assignment
+    name: (identifier)
+    value: (value (text))))
+
+==================
+Variable references
+==================
+FLAGS = $(inherited) ${SRCROOT}/Vendor
+---
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (variable_reference name: (identifier))
+      (variable_reference name: (identifier))
+      (text))))
+
+==================
+Slash between two references
+==================
+ROOT = $(SRCROOT)/$(NAME)
+---
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (variable_reference name: (identifier))
+      (text)
+      (variable_reference name: (identifier)))))
+
+==================
+Nested reference
+==================
+ID = $(BUNDLE_ID_$(CONFIGURATION))
+---
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (variable_reference
+        name: (identifier)
+        name: (variable_reference name: (identifier))))))
+
+==================
+Reference with modifiers
+==================
+ID = $(PRODUCT_NAME:rfc1034identifier) $(SUFFIX:default=dev)
+---
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (variable_reference
+        name: (identifier)
+        (modifier name: (modifier_name)))
+      (variable_reference
+        name: (identifier)
+        (modifier
+          name: (modifier_name)
+          value: (modifier_value))))))
+
+==================
+Double slash in a URL starts a comment
+==================
+API_URL = https://example.com
+---
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value (text)))
+  (comment))
+
+==================
+Value continued on the next line
+==================
+OTHER_LDFLAGS = -ObjC \
+  -lz
+NEXT = 1
+---
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (text)
+      (line_continuation)
+      (text)))
+  (assignment
+    name: (identifier)
+    value: (value (number))))
+
+==================
+Quotes, escaped spaces, apostrophes and semicolon
+==================
+A = "two words" a\ b Bob's © 2026;
+---
+(source_file
+  (assignment
+    name: (identifier)
+    value: (value
+      (text)
+      (text)
+      (text)
+      (text)
+      (text)
+      (text)
+      (text)
+      (number))))

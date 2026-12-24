@@ -1,0 +1,6 @@
+node_modules/
+.cache/
+.DS_Store
+# Built by Zed when you install a dev extension
+/*/grammars/
+/*/extension.wasm

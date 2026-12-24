@@ -1,0 +1,14 @@
+{
+  "name": "tree-sitter-xcconfig",
+  "version": "0.1.0",
+  "description": "Xcode build configuration (.xcconfig) grammar for tree-sitter",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "generate": "tree-sitter generate",
+    "test": "tree-sitter test"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "^0.27.3"
+  }
+}
