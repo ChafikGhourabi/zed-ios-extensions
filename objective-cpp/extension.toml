@@ -4,8 +4,9 @@ description = "Syntax highlighting and outline for Objective-C++ (.mm), includin
 version = "0.1.0"
 schema_version = 1
 authors = ["Chafik GHOURABI"]
+repository = "https://github.com/ChafikGhourabi/zed-ios-extensions"
 
 [grammars.objcpp]
-repository = "file:///Users/chafikghourabi/Desktop/Personal/Projects/zed-ios-extensions"
+repository = "https://github.com/ChafikGhourabi/zed-ios-extensions"
 rev = "25bde45dd74dfe8c1f3c2aa56f0aa389e87b8172"
 path = "tree-sitter-objcpp"

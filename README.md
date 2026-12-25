@@ -41,19 +41,18 @@ npm install
 npm test
 ```
 
-`tree-sitter-xcconfig/` and `tree-sitter-objcpp/` hold the grammars for `.xcconfig` and `.mm`. Zed loads them from a commit, so after changing a grammar or moving this folder:
+`tree-sitter-xcconfig/` and `tree-sitter-objcpp/` hold the grammars for `.xcconfig` and `.mm`. Zed downloads them from a commit on GitHub, so after changing a grammar:
 
 1. If you changed `grammar.js`, run `npm run generate --prefix` followed by the grammar's folder.
-2. Commit the change.
-3. Run `node scripts/link-grammar.mjs`.
+2. Commit and push the change. A branch is fine for testing.
+3. Run `node scripts/link-grammar.mjs`, which writes the new commit into the `extension.toml` files.
 4. Reinstall the matching dev extension.
 
 `tree-sitter-objcpp/` is based on [VladimirMakaev/tree-sitter-objcpp](https://github.com/VladimirMakaev/tree-sitter-objcpp) (MIT). This copy adds support for macros such as `RCT_EXPORT_METHOD`, `__has_include` checks, and a few smaller cases.
 
 ## Before publishing
 
-- Push this repo, then set the grammar's `repository` in `xcconfig/extension.toml` and `objective-cpp/extension.toml` to its public URL. They point to a local folder for now.
-- Add a `repository` line to each `extension.toml` file.
+- Test the extension in Zed at the exact commit you submit.
 - GitHub warns about files over 50 MB, and `tree-sitter-objcpp/src/parser.c` is 53 MB. The limit is 100 MB, so the push still works.
 - The Objective-C extension already claims `.mm`, so Zed's reviewers may ask for this to be merged into it.
 - The Ruby extension already covers `Podfile`, so Zed's reviewers may object to `cocoapods` as a separate extension.
